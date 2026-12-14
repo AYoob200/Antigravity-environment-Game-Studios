@@ -69,7 +69,7 @@ point this skill runs.
 
 Every case's `project.yaml` sets `modes.rigor: minimal` and
 `modes.automation: collaborative`, with no `project.local.yaml`, unless its own
-Fixture says otherwise. Rules: `studio-tests/CLAUDE.md` §
+Fixture says otherwise. Rules: `studio-tests/AGENTS.md` §
 Fixture defaults.
 
 ---
@@ -191,7 +191,7 @@ Fixture defaults.
 2. Path B names `/brainstorm a small weekend puzzler` as the immediate step
 3. The card infers rigor `minimal` from "weekend" and "small"
 4. After the Phase 6 path, the skill adds once that `origin` still points at the
-   Claude Code Game Studios template repo, suggests `git remote rename origin template` then
+   Antigravity Game Studios template repo, suggests `git remote rename origin template` then
    `git remote add origin <your repo URL>`, and says to skip `UPGRADING.md`'s own
    `git remote add template` step since that remote now exists
 5. The commands are suggested only; no git command is run

@@ -1,0 +1,103 @@
+{
+  "studio-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/session-start.sh",
+        "timeout": 20
+      },
+      {
+        "type": "command",
+        "command": "bash ./hooks/detect-gaps.sh",
+        "timeout": 10
+      }
+    ]
+  },
+  "studio-safety-and-git": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-safety.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-commit.sh",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-push.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "read_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-safety.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-registry.sh",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-write.sh",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-read.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "studio-post-write": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-assets.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash ./hooks/validate-skill-change.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "studio-session-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/session-stop.sh",
+        "timeout": 10
+      }
+    ]
+  }
+}

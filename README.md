@@ -1,7 +1,7 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Antigravity Game Studios</h1>
   <p align="center">
-    Describe a game. Claude Code asks a few questions, writes a one-page brief,
+    Describe a game. Antigravity asks a few questions, writes a one-page brief,
     and builds a playable browser game from it.
     <br />
     Then you change it, grow it and finish it, one step at a time.
@@ -10,16 +10,16 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
+  <img src="https://img.shields.io/badge/built%20for-Antigravity-4285F4" alt="Built for Antigravity">
 </p>
+
+> Migrated from [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (v1.3.0, MIT License) to run natively in **Antigravity**.
 
 ---
 
 ## Make me a game
 
-Open Claude Code in a copy of this repository and say what you want:
+Open Antigravity in a copy of this repository and say what you want:
 
 ```
 /prototype a fishing game where the rare fish only bite at dusk
@@ -106,7 +106,7 @@ clutter, not evidence.
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Claude Code](https://code.claude.com/docs/en/setup) — the native installer is recommended (`npm install -g @anthropic-ai/claude-code` also works, on Node.js 22+)
+- **Antigravity** (Antigravity 2.0 / IDE / `agy` CLI)
 - [Python 3](https://www.python.org/) — reads `project.yaml` for every skill and hook; without it every setting silently falls back to its default
 - Bash — runs every hook; built into macOS and Linux, and on Windows it comes with [Git for Windows](https://git-scm.com/downloads/win). Without it on Windows the hooks skip themselves, and session start says their checks are off
 - **Chrome, Edge or Chromium** — `/prototype` plays and screenshots each game in it; without one, those checks say they were not assessed
@@ -122,13 +122,10 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
    cd my-game
    ```
 
-2. **Open Claude Code in the project's root folder** (the one holding
-   `CLAUDE.md` and `project.yaml`) and start a session:
-   ```bash
-   claude
-   ```
-   Starting it in a subfolder such as `src/` skips the project's hooks, deny
-   rules and ask-first permission mode.
+2. **Open Antigravity in the project's root folder** (the one holding
+   `AGENTS.md` and `project.yaml`) and start a session.
+   Starting it in a subfolder such as `src/` skips the project's `.agents/hooks.json`
+   safety gates.
 
 3. **Type `/prototype` and your idea**, or **run `/start`**, which asks where
    you are (make me a game, an idea or none yet, clear design, existing work)
@@ -153,7 +150,7 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 (`docs/engine-reference/<engine>/`). With no engine set, `/prototype` builds
 in the browser first; you pick an engine after you have played the game. Each
 engine's folders and default commands come from one table,
-`.claude/engines/engines.tsv`. If your code or tests live somewhere else, set
+`.agents/engines/engines.tsv`. If your code or tests live somewhere else, set
 `engine.code_root` or `engine.test_root` in `project.yaml`.
 
 ## Configuration
@@ -203,7 +200,7 @@ View or change any setting with the `/project-settings` skill:
 /project-settings --local modes.review_mode=solo   # write to project.local.yaml (just you)
 ```
 
-Full schema and per-setting behavior: `.claude/docs/effects-map.md`.
+Full schema and per-setting behavior: `.agents/docs/effects-map.md`.
 
 ## Upgrading
 
@@ -214,21 +211,19 @@ versions, and which files are safe to overwrite vs. which need a manual merge.
 ## Project Structure
 
 ```
-CLAUDE.md                           # Master configuration
+AGENTS.md                           # Master configuration
 project.yaml                        # Project settings: engine, modes, goal
-.claude/
-  settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 49 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 75 skills, plus three old names (a subdirectory each)
-  hooks/                            # 18 scripts (bash) — 15 event hooks, two helpers they
-                                    #   source (yaml-helper.sh, update-check.sh), and one
-                                    #   opt-in diagnostic you wire yourself
+.agents/
+  hooks.json                        # Lifecycle hooks & safety gates
+  agents/                           # 49 subagent definitions (markdown + YAML frontmatter)
+  skills/                           # 78 skills (a subdirectory each)
+  hooks/                            # 13 scripts (bash) — 11 lifecycle hooks + 2 helpers
+                                    #   (yaml-helper.sh, update-check.sh)
   scripts/                          # Helper scripts the skills and hooks run; each .sh has --help
-  rules/                            # 14 path-scoped coding standards
+  rules/                            # 14 glob-scoped coding standards
   genres/                           # Genre sheets and look guidance /prototype asks and
                                     #   builds from
   engines/                          # The engine table (engines.tsv) and the web starter
-  statusline.sh                     # Status line script (context%, model, stage, epic breadcrumb)
   docs/
     workflow-catalog.yaml           # 7-phase pipeline definition (read by /next-step)
     templates/                      # 62 document templates (+ per-section guidance)
@@ -248,7 +243,7 @@ studio-tests/                       # QA for the skills and agents themselves �
 
 ### Testing your customizations
 
-Claude Code Game Studios is a template you are meant to edit. `studio-tests/` is how
+Antigravity Game Studios is a template you are meant to edit. `studio-tests/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
 75 skills and 49 agents, per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
@@ -265,25 +260,21 @@ It tests the *framework*, never your game — game tests live in `tests/`.
 
 ## Hooks, Permissions and Rules
 
-**Hooks** run automatically on every session:
+**Hooks** in `.agents/hooks.json` run automatically on every session:
 
 | Hook | Trigger | What It Does |
 |------|---------|--------------|
-| `validate-commit.sh` | PreToolUse (Bash, PowerShell) | Checks for hardcoded values, TODO format, JSON validity, design doc sections — exits early if the command is not `git commit` |
-| `validate-push.sh` | PreToolUse (Bash, PowerShell) | Warns on pushes to protected branches, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` — exits early for any other command |
-| `validate-read.sh` | PreToolUse (Read) | Refuses a whole-file read of a design doc over 40 KB and answers with its headings, so the retry reads one section (`features.read_guard`) |
-| `validate-write.sh` | PreToolUse (Write/Edit) | Warns, never blocks, when a write would break a rule the skills state: a file they never overwrite, the config guard, the prototype boundary, a localization freeze |
-| `validate-registry.sh` | PreToolUse (Write/Edit) | Warns when a write to the entity or TR-ID registry would delete or renumber an entry, or set a status its header does not list |
-| `validate-assets.sh` | PostToolUse (Write/Edit) | Checks data-file JSON under `assets/`, `Assets/` or `Content/`, and asset naming in Godot's `assets/` only — exits early if the file is under none of them |
-| `session-start.sh` | Session open | Shows current branch and recent commits for orientation |
-| `detect-gaps.sh` | Session open | Detects fresh projects (suggests `/start`) and missing design docs when code or prototypes exist |
-| `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude — `session-start.sh` restores context afterwards) |
-| `notify.sh` | Permission prompt, or idle about a minute | Shows Windows toast notification via PowerShell |
-| `session-stop.sh` | Every response end, in the background | Archives `active.md` to session log and records git activity |
-| `log-agent.sh` | Agent spawned | Audit trail start — logs subagent invocation |
-| `log-agent-stop.sh` | Agent stops | Audit trail stop — completes subagent record |
-| `validate-agent-artifact.sh` | Agent stops | Warns when a subagent stops without writing the file its brief named |
-| `validate-skill-change.sh` | PostToolUse (Write/Edit) | Advises running `/skill-test` after any `.claude/skills/` change |
+| `validate-safety.sh` | PreToolUse (`run_command`, `read_file`, `write_file`, `edit_file`) | Blocks destructive commands (`rm -rf`, `Remove-Item -Recurse`, `git push --force`, `git reset --hard`, `git clean -f`, `sudo`, `chmod 777`), `.env` access, and `.uasset`/`.umap` edits |
+| `validate-commit.sh` | PreToolUse (`run_command`) | Checks for hardcoded values, TODO format, JSON validity, design doc sections — exits early if the command is not `git commit` |
+| `validate-push.sh` | PreToolUse (`run_command`) | Warns on pushes to protected branches, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` — exits early for any other command |
+| `validate-read.sh` | PreToolUse (`read_file`) | Refuses a whole-file read of a design doc over 40 KB and answers with its headings, so the retry reads one section (`features.read_guard`) |
+| `validate-write.sh` | PreToolUse (`write_file`, `edit_file`) | Warns, never blocks, when a write would break a rule the skills state: a file they never overwrite, the config guard, the prototype boundary, a localization freeze |
+| `validate-registry.sh` | PreToolUse (`write_file`, `edit_file`) | Warns when a write to the entity or TR-ID registry would delete or renumber an entry, or set a status its header does not list |
+| `validate-assets.sh` | PostToolUse (`write_file`, `edit_file`) | Checks data-file JSON under `assets/`, `Assets/` or `Content/`, and asset naming in Godot's `assets/` only — exits early if the file is under none of them |
+| `validate-skill-change.sh` | PostToolUse (`write_file`, `edit_file`) | Advises running `/skill-test` after any `.agents/skills/` change |
+| `session-start.sh` | SessionStart | Injects current branch and recent commits for orientation |
+| `detect-gaps.sh` | SessionStart | Detects fresh projects (suggests `/start`) and missing design docs when code or prototypes exist |
+| `session-stop.sh` | Stop | Archives `active.md` to session log and records git activity |
 
 > **Note**: `validate-commit.sh`, `validate-push.sh`, `validate-read.sh`, `validate-write.sh`, `validate-registry.sh`, `validate-assets.sh` and `validate-skill-change.sh` fire on every Bash, PowerShell, Read, Write or Edit tool call and exit immediately (exit 0) when the command or file path is not relevant. This is normal hook behavior — not a performance concern.
 

@@ -1,7 +1,7 @@
 # Shell scripts must use LF line endings. core.autocrlf=true would otherwise
 # convert them to CRLF on checkout, which breaks bash on Windows Git Bash
 # (stray \r corrupts commands and string comparisons). This applies to the
-# .claude/hooks/*.sh hooks and .claude/scripts/*.sh.
+# .claude/hooks/*.sh hooks and .claude/scripts/*.sh -> .agents/hooks/*.sh and .agents/scripts/*.sh.
 *.sh text eol=lf
 
 # awk programs the helpers read with `awk -f` (yaml-get.awk). Git Bash gawk
@@ -18,7 +18,7 @@
 # every line differ, silently breaking any such comparison.
 *.tsv text eol=lf
 
-# Markdown under .claude/ is authored LF. Two concrete reasons:
+# Markdown under .agents/ is authored LF. Two concrete reasons:
 #   - tooling that flattens SKILL.md files and substring-matches sentences
 #     breaks on a stray \r mid-sentence: every multi-line match fails, and
 #     the tooling then reports rules as lost that are present.
@@ -26,4 +26,4 @@
 #     which buries real changes.
 # .gitattributes governs the INDEX. It does not retro-fix a working tree that
 # predates the rule -- run `git add --renormalize .` for that.
-.claude/**/*.md text eol=lf
+.agents/**/*.md text eol=lf
